@@ -3345,3 +3345,25 @@ async def test_default_fingerprint_helper_keeps_remote_installation(
     command = await BaseSandboxSession._workspace_fingerprint_helper_command(session)
     assert requested == [WORKSPACE_FINGERPRINT_HELPER]
     assert command == [str(WORKSPACE_FINGERPRINT_HELPER.install_path)]
+
+@pytest.mark.asyncio
+async def test_unix_local_non_tty_commands_do_not_inherit_host_stdin() -> None:
+    if sys.platform == "win32":
+        pytest.skip("UnixLocalSandboxClient requires a POSIX host")
+    read_fd, write_fd = os.pipe()
+    saved_stdin = os.dup(0)
+    try:
+        os.dup2(read_fd, 0)
+        os.write(write_fd, b"host-stdin-must-remain-unread\n")
+        session = await UnixLocalSandboxClient().create(manifest=Manifest())
+        async with session:
+            exec_res = await session.exec("head -n 1", timeout=5.0)
+            assert exec_res.stdout == b""
+            pty_res = await session.pty_exec(command="head -n 1", tty=False, yield_time_ms=2000)
+            assert pty_res.output == ""
+        assert os.read(read_fd, 64) == b"host-stdin-must-remain-unread\n"
+    finally:
+        os.dup2(saved_stdin, 0)
+        os.close(saved_stdin)
+        os.close(read_fd)
+        os.close(write_fd)
