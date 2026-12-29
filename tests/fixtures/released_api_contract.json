@@ -1,6 +1,6 @@
 {
-  "baseline": "v0.30.0",
-  "baseline_commit": "1112007260b106650c3a81f8ccbe778e2a7a23ab",
+  "baseline": "v0.31.0",
+  "baseline_commit": "21053fbf89a7a86e5b24c276e4645b716384be8b",
   "callables": {
     "Agent": {
       "dataclass_fields": [
@@ -138,6 +138,33 @@
           },
           "init": true,
           "name": "reset_tool_choice"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "skills"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "plugins"
+        },
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.NoneType",
+            "value": null
+          },
+          "init": true,
+          "name": "skill_config"
         }
       ],
       "kind": "class",
@@ -300,6 +327,14 @@
           "binding": "instance",
           "execution_kind": "sync",
           "parameters": [
+            {
+              "default": {
+                "identity": "openai.NOT_GIVEN",
+                "kind": "sentinel"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "skill_config"
+            },
             {
               "default": {
                 "kind": "required"
@@ -490,6 +525,33 @@
           },
           "kind": "POSITIONAL_OR_KEYWORD",
           "name": "reset_tool_choice"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "skills"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "plugins"
+        },
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.NoneType",
+            "value": null
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "skill_config"
         }
       ]
     },
@@ -534,6 +596,24 @@
           },
           "init": true,
           "name": "mcp_config"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "skills"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "plugins"
         }
       ],
       "kind": "class",
@@ -602,6 +682,24 @@
           },
           "kind": "POSITIONAL_OR_KEYWORD",
           "name": "mcp_config"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "skills"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "plugins"
         }
       ]
     },
@@ -3356,6 +3454,15 @@
           },
           "init": true,
           "name": "failure_error_function"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "target_agents"
         }
       ],
       "kind": "class",
@@ -3489,6 +3596,15 @@
           },
           "kind": "KEYWORD_ONLY",
           "name": "_default_tool_identity"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "target_agents"
         }
       ]
     },
@@ -7710,6 +7826,336 @@
         }
       ]
     },
+    "Plugin": {
+      "dataclass_fields": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "name"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "skills"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "servers"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "skipped"
+        },
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.NoneType",
+            "value": null
+          },
+          "init": true,
+          "name": "revision"
+        }
+      ],
+      "kind": "class",
+      "members": {
+        "from_directory": {
+          "binding": "class",
+          "execution_kind": "sync",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "directory"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "servers"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "alias"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_resources"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_scripts"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "script_runtime"
+            }
+          ]
+        },
+        "from_git": {
+          "binding": "class",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "git"
+            },
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "ref"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "subpath"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "servers"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "alias"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_resources"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_scripts"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "script_runtime"
+            }
+          ]
+        },
+        "from_zip": {
+          "binding": "class",
+          "execution_kind": "sync",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "data"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "subpath"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "expected_sha256"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "servers"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "alias"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_resources"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_scripts"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "script_runtime"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "revision"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.str",
+                "value": ""
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "origin"
+            }
+          ]
+        }
+      },
+      "parameters": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "name"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "skills"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "servers"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "skipped"
+        },
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.NoneType",
+            "value": null
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "revision"
+        },
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.NoneType",
+            "value": null
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "_declared_name"
+        }
+      ]
+    },
     "ProgrammaticToolCallingTool": {
       "dataclass_fields": [],
       "kind": "class",
@@ -7883,6 +8329,172 @@
           },
           "kind": "POSITIONAL_OR_KEYWORD",
           "name": "type"
+        }
+      ]
+    },
+    "RemoteRunInputQueue": {
+      "dataclass_fields": [],
+      "kind": "class",
+      "members": {
+        "add_input": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "text"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "message_id"
+            }
+          ]
+        },
+        "commit": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "expected_head"
+            },
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "changes"
+            },
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "notify"
+            }
+          ]
+        },
+        "confirm_transfer": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "message_ids"
+            }
+          ]
+        },
+        "consumer": {
+          "binding": "instance",
+          "execution_kind": "sync",
+          "parameters": []
+        },
+        "get_pending_input": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": []
+        },
+        "inspect_recovery": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": []
+        },
+        "read_fields": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "names"
+            }
+          ]
+        },
+        "recover": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "generation"
+            },
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "revision"
+            },
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "dispositions"
+            }
+          ]
+        },
+        "steer": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "text"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "message_id"
+            }
+          ]
+        },
+        "take_pending_input": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": []
+        },
+        "watch_changes": {
+          "binding": "instance",
+          "execution_kind": "async_generator",
+          "parameters": []
+        }
+      },
+      "parameters": [
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.float",
+            "value": 0.25
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "poll_interval"
         }
       ]
     },
@@ -9308,6 +9920,70 @@
         }
       ]
     },
+    "RunInputMessage": {
+      "dataclass_fields": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "id"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "sequence"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "kind"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "text"
+        }
+      ],
+      "kind": "class",
+      "members": {},
+      "parameters": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "id"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "sequence"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "kind"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "text"
+        }
+      ]
+    },
     "RunInputQueue": {
       "dataclass_fields": [],
       "kind": "class",
@@ -9345,6 +10021,102 @@
         }
       },
       "parameters": []
+    },
+    "RunInputRecovery": {
+      "dataclass_fields": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "generation"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "revision"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "active"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "pending"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "applying"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "interrupted"
+        }
+      ],
+      "kind": "class",
+      "members": {},
+      "parameters": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "generation"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "revision"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "active"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "pending"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "applying"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "interrupted"
+        }
+      ]
     },
     "RunItemStreamEvent": {
       "dataclass_fields": [
@@ -11623,6 +12395,580 @@
           },
           "kind": "KEYWORD_ONLY",
           "name": "allowed_callers"
+        }
+      ]
+    },
+    "Skill": {
+      "dataclass_fields": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "name"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "description"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "markdown"
+        },
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.str",
+            "value": "standalone"
+          },
+          "init": true,
+          "name": "source"
+        },
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.NoneType",
+            "value": null
+          },
+          "init": true,
+          "name": "revision"
+        },
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.bool",
+            "value": false
+          },
+          "init": true,
+          "name": "manual_only"
+        }
+      ],
+      "kind": "class",
+      "members": {
+        "from_directories": {
+          "binding": "class",
+          "execution_kind": "sync",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "directory"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.str",
+                "value": "standalone"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "source"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.bool",
+                "value": false
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "manual_only"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_resources"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_scripts"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "script_runtime"
+            }
+          ]
+        },
+        "from_directory": {
+          "binding": "class",
+          "execution_kind": "sync",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "directory"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.str",
+                "value": "standalone"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "source"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.bool",
+                "value": false
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "manual_only"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_resources"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_scripts"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "script_runtime"
+            }
+          ]
+        },
+        "from_file": {
+          "binding": "class",
+          "execution_kind": "sync",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "path"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.str",
+                "value": "standalone"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "source"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.bool",
+                "value": false
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "manual_only"
+            }
+          ]
+        },
+        "from_git": {
+          "binding": "class",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "git"
+            },
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "ref"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "subpath"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.str",
+                "value": "standalone"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "source"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.bool",
+                "value": false
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "manual_only"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_resources"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_scripts"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "script_runtime"
+            }
+          ]
+        },
+        "from_markdown": {
+          "binding": "class",
+          "execution_kind": "sync",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "markdown"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.str",
+                "value": "standalone"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "source"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "revision"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.bool",
+                "value": false
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "manual_only"
+            }
+          ]
+        },
+        "from_openai": {
+          "binding": "class",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "skill_id"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "client"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.str",
+                "value": "default"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "version"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.str",
+                "value": "standalone"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "source"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.bool",
+                "value": false
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "manual_only"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_resources"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_scripts"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "script_runtime"
+            }
+          ]
+        },
+        "from_zip": {
+          "binding": "class",
+          "execution_kind": "sync",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "data"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.str",
+                "value": "standalone"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "source"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.bool",
+                "value": false
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "manual_only"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "subpath"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "expected_sha256"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "revision"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_resources"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "allow_scripts"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "script_runtime"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.str",
+                "value": ""
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "origin"
+            }
+          ]
+        },
+        "resource_bytes": {
+          "binding": "instance",
+          "execution_kind": "sync",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "path"
+            }
+          ]
+        }
+      },
+      "parameters": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "name"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "description"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "markdown"
+        },
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.str",
+            "value": "standalone"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "source"
+        },
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.NoneType",
+            "value": null
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "revision"
+        },
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.bool",
+            "value": false
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "manual_only"
+        },
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.str",
+            "value": ""
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "_origin"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "_files"
+        },
+        {
+          "default": {
+            "kind": "factory"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "_policy"
         }
       ]
     },
@@ -22577,6 +23923,24 @@
           },
           "init": true,
           "name": "hooks"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "skills"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "plugins"
         }
       ],
       "kind": "class",
@@ -22712,6 +24076,24 @@
           },
           "kind": "POSITIONAL_OR_KEYWORD",
           "name": "hooks"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "skills"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "plugins"
         }
       ]
     },
@@ -24217,6 +25599,236 @@
         }
       ]
     },
+    "agents.run.RemoteRunInputQueue": {
+      "dataclass_fields": [],
+      "kind": "class",
+      "members": {
+        "add_input": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "text"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "message_id"
+            }
+          ]
+        },
+        "commit": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "expected_head"
+            },
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "changes"
+            },
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "notify"
+            }
+          ]
+        },
+        "confirm_transfer": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "message_ids"
+            }
+          ]
+        },
+        "consumer": {
+          "binding": "instance",
+          "execution_kind": "sync",
+          "parameters": []
+        },
+        "get_pending_input": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": []
+        },
+        "inspect_recovery": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": []
+        },
+        "read_fields": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "names"
+            }
+          ]
+        },
+        "recover": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "generation"
+            },
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "revision"
+            },
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "dispositions"
+            }
+          ]
+        },
+        "steer": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "text"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "message_id"
+            }
+          ]
+        },
+        "take_pending_input": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": []
+        },
+        "watch_changes": {
+          "binding": "instance",
+          "execution_kind": "async_generator",
+          "parameters": []
+        }
+      },
+      "parameters": [
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.float",
+            "value": 0.25
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "poll_interval"
+        }
+      ]
+    },
+    "agents.run.RunInputMessage": {
+      "dataclass_fields": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "id"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "sequence"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "kind"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "text"
+        }
+      ],
+      "kind": "class",
+      "members": {},
+      "parameters": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "id"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "sequence"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "kind"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "text"
+        }
+      ]
+    },
     "agents.run.RunInputQueue": {
       "dataclass_fields": [],
       "kind": "class",
@@ -24254,6 +25866,102 @@
         }
       },
       "parameters": []
+    },
+    "agents.run.RunInputRecovery": {
+      "dataclass_fields": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "generation"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "revision"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "active"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "pending"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "applying"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "interrupted"
+        }
+      ],
+      "kind": "class",
+      "members": {},
+      "parameters": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "generation"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "revision"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "active"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "pending"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "applying"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "interrupted"
+        }
+      ]
     },
     "agents.run_config.OutputGuardrailBlockedMessageArgs": {
       "dataclass_fields": [
@@ -24319,6 +26027,236 @@
         }
       ]
     },
+    "agents.run_config.RemoteRunInputQueue": {
+      "dataclass_fields": [],
+      "kind": "class",
+      "members": {
+        "add_input": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "text"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "message_id"
+            }
+          ]
+        },
+        "commit": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "expected_head"
+            },
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "changes"
+            },
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "notify"
+            }
+          ]
+        },
+        "confirm_transfer": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "message_ids"
+            }
+          ]
+        },
+        "consumer": {
+          "binding": "instance",
+          "execution_kind": "sync",
+          "parameters": []
+        },
+        "get_pending_input": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": []
+        },
+        "inspect_recovery": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": []
+        },
+        "read_fields": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "names"
+            }
+          ]
+        },
+        "recover": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "generation"
+            },
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "revision"
+            },
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "dispositions"
+            }
+          ]
+        },
+        "steer": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": [
+            {
+              "default": {
+                "kind": "required"
+              },
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "name": "text"
+            },
+            {
+              "default": {
+                "kind": "literal",
+                "type": "builtins.NoneType",
+                "value": null
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "message_id"
+            }
+          ]
+        },
+        "take_pending_input": {
+          "binding": "instance",
+          "execution_kind": "coroutine",
+          "parameters": []
+        },
+        "watch_changes": {
+          "binding": "instance",
+          "execution_kind": "async_generator",
+          "parameters": []
+        }
+      },
+      "parameters": [
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.float",
+            "value": 0.25
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "poll_interval"
+        }
+      ]
+    },
+    "agents.run_config.RunInputMessage": {
+      "dataclass_fields": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "id"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "sequence"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "kind"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "text"
+        }
+      ],
+      "kind": "class",
+      "members": {},
+      "parameters": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "id"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "sequence"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "kind"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "text"
+        }
+      ]
+    },
     "agents.run_config.RunInputQueue": {
       "dataclass_fields": [],
       "kind": "class",
@@ -24356,6 +26294,102 @@
         }
       },
       "parameters": []
+    },
+    "agents.run_config.RunInputRecovery": {
+      "dataclass_fields": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "generation"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "revision"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "active"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "pending"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "init": true,
+          "name": "applying"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "interrupted"
+        }
+      ],
+      "kind": "class",
+      "members": {},
+      "parameters": [
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "generation"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "revision"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "active"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "pending"
+        },
+        {
+          "default": {
+            "kind": "required"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "applying"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "name": "interrupted"
+        }
+      ]
     },
     "agents.sandbox.Capability": {
       "dataclass_fields": [],
@@ -25468,6 +27502,33 @@
           },
           "init": true,
           "name": "run_as"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "skills"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "init": true,
+          "name": "plugins"
+        },
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.NoneType",
+            "value": null
+          },
+          "init": true,
+          "name": "skill_config"
         }
       ],
       "kind": "class",
@@ -25630,6 +27691,14 @@
           "binding": "instance",
           "execution_kind": "sync",
           "parameters": [
+            {
+              "default": {
+                "identity": "openai.NOT_GIVEN",
+                "kind": "sentinel"
+              },
+              "kind": "KEYWORD_ONLY",
+              "name": "skill_config"
+            },
             {
               "default": {
                 "kind": "required"
@@ -25854,6 +27923,33 @@
           },
           "kind": "POSITIONAL_OR_KEYWORD",
           "name": "run_as"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "skills"
+        },
+        {
+          "default": {
+            "items": [],
+            "kind": "sequence",
+            "type": "builtins.tuple"
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "plugins"
+        },
+        {
+          "default": {
+            "kind": "literal",
+            "type": "builtins.NoneType",
+            "value": null
+          },
+          "kind": "KEYWORD_ONLY",
+          "name": "skill_config"
         }
       ]
     },
@@ -46449,7 +48545,10 @@
         "AgentRunner",
         "Runner",
         "RunConfig",
+        "RemoteRunInputQueue",
+        "RunInputMessage",
         "RunInputQueue",
+        "RunInputRecovery",
         "RunOptions",
         "RunState",
         "RunContextWrapper",
@@ -46482,7 +48581,10 @@
         "OutputGuardrailBlockedMessageFormatter",
         "ReasoningItemIdPolicy",
         "RunConfig",
+        "RemoteRunInputQueue",
+        "RunInputMessage",
         "RunInputQueue",
+        "RunInputRecovery",
         "RunOptions",
         "SandboxArchiveLimits",
         "SandboxConcurrencyLimits",
@@ -47091,7 +49193,12 @@
     "get_trace_processors",
     "remove_trace_processor",
     "ProviderItem",
-    "RunInputQueue"
+    "RunInputQueue",
+    "Plugin",
+    "Skill",
+    "RemoteRunInputQueue",
+    "RunInputMessage",
+    "RunInputRecovery"
   ],
   "submodule_export_exclusions": [
     "agents.sandbox.sandboxes"
