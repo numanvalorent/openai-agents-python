@@ -1,5 +1,63 @@
 # Changelog
 
+## [0.31.0](https://github.com/openai/openai-agents-python/compare/v0.30.0...v0.31.0) (2026-12-29)
+
+
+### Features
+
+* add native skills and plugins to Python agents ([#7007](https://github.com/openai/openai-agents-python/issues/7007)) ([1df99d5](https://github.com/openai/openai-agents-python/commit/1df99d59a655625b93b5a55336d5e22e10270652))
+* support remote run input queues and steering ([#7024](https://github.com/openai/openai-agents-python/issues/7024)) ([853f1df](https://github.com/openai/openai-agents-python/commit/853f1dfa234da0667c2b00bec50449b0fa314844))
+* use GPT-6 Luna as the default model ([#7036](https://github.com/openai/openai-agents-python/issues/7036)) ([a09667f](https://github.com/openai/openai-agents-python/commit/a09667fbdf96b02e14a3a5a1ab6bba7d3152de87))
+
+
+### Bug Fixes
+
+* accept a UTF-8 BOM in plugin JSON files ([#7080](https://github.com/openai/openai-agents-python/issues/7080)) ([4277132](https://github.com/openai/openai-agents-python/commit/42771323786ff8e0e4c58ceb53135473b14accf0))
+* add an optional byte limit for unread Realtime audio ([#7088](https://github.com/openai/openai-agents-python/issues/7088)) ([51a3614](https://github.com/openai/openai-agents-python/commit/51a36140b7a682c2adc35245d68018b9fa2739f1))
+* approval resume after a previous program completes ([#7048](https://github.com/openai/openai-agents-python/issues/7048)) ([b971271](https://github.com/openai/openai-agents-python/commit/b97127127864ceb09fb3b13c8ea66ea5a3e6d3c8))
+* clean up read-only LocalDir entries after UnixLocal startup fails ([#7082](https://github.com/openai/openai-agents-python/issues/7082)) ([4c9ce61](https://github.com/openai/openai-agents-python/commit/4c9ce61d7c7bd65e44e96d485870590469e21cd8))
+* default Gemini to Chat Completions in the Any-LLM adapter ([#7065](https://github.com/openai/openai-agents-python/issues/7065)) ([60b3e84](https://github.com/openai/openai-agents-python/commit/60b3e843e7b3e723585ab8f5eb70edf802e4e186))
+* defer manual compaction for pending tool calls and MCP approvals ([#7023](https://github.com/openai/openai-agents-python/issues/7023)) ([a5c9c90](https://github.com/openai/openai-agents-python/commit/a5c9c90380becbdc8f5a882e08f911b6a845918f))
+* **deps-dev:** bump fakeredis from 2.41.0 to 2.42.0 ([#7073](https://github.com/openai/openai-agents-python/issues/7073)) ([9bf01dd](https://github.com/openai/openai-agents-python/commit/9bf01ddfe132b496f949acf27d50db44e64243bf))
+* **deps-dev:** bump inline-snapshot from 0.27.2 to 0.38.0 ([#7077](https://github.com/openai/openai-agents-python/issues/7077)) ([86d3b73](https://github.com/openai/openai-agents-python/commit/86d3b7358c9c1a08aa1b15361ce2f89bd613eb51))
+* **deps-dev:** bump types-pynput from 1.8.1.20260712 to 1.8.1.20261205 ([#7074](https://github.com/openai/openai-agents-python/issues/7074)) ([c616db1](https://github.com/openai/openai-agents-python/commit/c616db15335afda0b37770eeff82ff9dfa14e264))
+* **deps:** bump boto3 from 1.44.23 to 1.45.6 ([#7076](https://github.com/openai/openai-agents-python/issues/7076)) ([7869eec](https://github.com/openai/openai-agents-python/commit/7869eec5144ce9a9bdb96013473a008aa57c7e45))
+* **deps:** bump certifi from 2026.10.23 to 2026.11.20 ([#7075](https://github.com/openai/openai-agents-python/issues/7075)) ([23077ab](https://github.com/openai/openai-agents-python/commit/23077ab81bc6fb08108e439103c407f7a84d8987))
+* **deps:** update python-multipart requirement ([8c4e56e](https://github.com/openai/openai-agents-python/commit/8c4e56e42c1287430a26dead51b3f414ac131fd2))
+* **deps:** update python-multipart requirement from &gt;=0.0.34 to &gt;=0.0.37 in /examples/realtime/twilio ([#7071](https://github.com/openai/openai-agents-python/issues/7071)) ([8c4e56e](https://github.com/openai/openai-agents-python/commit/8c4e56e42c1287430a26dead51b3f414ac131fd2))
+* **deps:** update starlette requirement from &gt;=1.10.0 to &gt;=1.11.2 in /examples/realtime/twilio ([#7068](https://github.com/openai/openai-agents-python/issues/7068)) ([94c14e3](https://github.com/openai/openai-agents-python/commit/94c14e345afab816d17633c418f32ee66cab8e18))
+* **deps:** update starlette requirement from &gt;=1.10.0 to &gt;=1.11.2 in /examples/realtime/twilio_sip ([#7072](https://github.com/openai/openai-agents-python/issues/7072)) ([5dbd7c0](https://github.com/openai/openai-agents-python/commit/5dbd7c046269744a93f7e152cfdb35291fe4eef2))
+* **deps:** update starlette requirement in /examples/realtime/twilio ([94c14e3](https://github.com/openai/openai-agents-python/commit/94c14e345afab816d17633c418f32ee66cab8e18))
+* **deps:** update starlette requirement in /examples/realtime/twilio_sip ([5dbd7c0](https://github.com/openai/openai-agents-python/commit/5dbd7c046269744a93f7e152cfdb35291fe4eef2))
+* **deps:** update twilio requirement from &lt;10,&gt;=9.14.0 to &gt;=9.14.1,&lt;10 in /examples/realtime/twilio ([#7070](https://github.com/openai/openai-agents-python/issues/7070)) ([c6d2700](https://github.com/openai/openai-agents-python/commit/c6d27008a83d6e2ba0181690ecc608c6435a2248))
+* **deps:** update twilio requirement in /examples/realtime/twilio ([c6d2700](https://github.com/openai/openai-agents-python/commit/c6d27008a83d6e2ba0181690ecc608c6435a2248))
+* **deps:** update urllib3 requirement from &gt;=2.8.0 to &gt;=2.8.1 in /examples/realtime/twilio ([#7069](https://github.com/openai/openai-agents-python/issues/7069)) ([926f2f9](https://github.com/openai/openai-agents-python/commit/926f2f9b1797320cb6cf9d07f68273c9cf53111a))
+* **deps:** update urllib3 requirement in /examples/realtime/twilio ([926f2f9](https://github.com/openai/openai-agents-python/commit/926f2f9b1797320cb6cf9d07f68273c9cf53111a))
+* derive missing token totals in Responses usage ([#7021](https://github.com/openai/openai-agents-python/issues/7021)) ([fa042d9](https://github.com/openai/openai-agents-python/commit/fa042d96fbb2aac9211b34fe4e1d1c3f4d92ad2f))
+* escape unpaired surrogates in Realtime tool output ([#7066](https://github.com/openai/openai-agents-python/issues/7066)) ([9ba43d5](https://github.com/openai/openai-agents-python/commit/9ba43d5ec3ab7d72572d0e193a7239dd0d4160d9))
+* escape unpaired surrogates in tool output before replay and session storage ([#7061](https://github.com/openai/openai-agents-python/issues/7061)) ([dc31656](https://github.com/openai/openai-agents-python/commit/dc31656ddbc79ed2af3867aa517344bb14e3b39d))
+* **examples:** cue Twilio callers when phone audio is ready ([#7027](https://github.com/openai/openai-agents-python/issues/7027)) ([9df8233](https://github.com/openai/openai-agents-python/commit/9df823344a055f074ff9758cf97e3887b0f0c586))
+* honor immediate stream cancellation from tracing processors ([#7014](https://github.com/openai/openai-agents-python/issues/7014)) ([e5a888c](https://github.com/openai/openai-agents-python/commit/e5a888ceded8764b2186fd73dd65f072955cc588))
+* honor sampling overrides on default GPT-6 Luna ([#7045](https://github.com/openai/openai-agents-python/issues/7045)) ([9c8584e](https://github.com/openai/openai-agents-python/commit/9c8584efba4d7831eff264f18b88fd894dc15f38))
+* keep agent tool resume checkpoints out of tool_use_behavior callbacks ([#7047](https://github.com/openai/openai-agents-python/issues/7047)) ([fe31d44](https://github.com/openai/openai-agents-python/commit/fe31d448727972960c03f63e3fe72750923a7f84))
+* keep MCP Streamable HTTP sessions usable after network errors ([#7062](https://github.com/openai/openai-agents-python/issues/7062)) ([3507c80](https://github.com/openai/openai-agents-python/commit/3507c80d4158f6bccab3db740eb330ed0e2fb3c8))
+* keep reasoning and tool calls with their Chat Completions response ([#7083](https://github.com/openai/openai-agents-python/issues/7083)) ([18bb553](https://github.com/openai/openai-agents-python/commit/18bb553f37d7f8ff6030ea62fdb24ffb7a6881fd))
+* keep tool-only Chat Completions responses separate during replay ([#7085](https://github.com/openai/openai-agents-python/issues/7085)) ([dd0cc4e](https://github.com/openai/openai-agents-python/commit/dd0cc4e44a210ef5e286f5f2c62f54ac909bc502))
+* preserve Realtime voice turns during parallel text responses ([#7078](https://github.com/openai/openai-agents-python/issues/7078)) ([3fefbc8](https://github.com/openai/openai-agents-python/commit/3fefbc83f7cc78f8d2169e6d4b7078c655f38f41))
+* preserve the turn when steering at model start ([#7051](https://github.com/openai/openai-agents-python/issues/7051)) ([3c8538c](https://github.com/openai/openai-agents-python/commit/3c8538c1937d1a5f0455bd96d39e7409d2ed3312))
+* preserve thinking blocks in LiteLLM tool loops ([#7087](https://github.com/openai/openai-agents-python/issues/7087)) ([9c16840](https://github.com/openai/openai-agents-python/commit/9c168404969ffa50d0e49abe3fb131979168fd9e))
+* prevent input compaction from restoring expired session items ([#7081](https://github.com/openai/openai-agents-python/issues/7081)) ([407d374](https://github.com/openai/openai-agents-python/commit/407d374551ded797eb1b05e5c1a2c465051a201b))
+* **realtime:** respect model logging settings for tool call errors ([#7089](https://github.com/openai/openai-agents-python/issues/7089)) ([c9fa045](https://github.com/openai/openai-agents-python/commit/c9fa045db0f90f7a32cdf2004fef678fb5225a2c))
+* reject ambiguous handoff destinations when restoring a run ([#7079](https://github.com/openai/openai-agents-python/issues/7079)) ([86c7f97](https://github.com/openai/openai-agents-python/commit/86c7f97c417e828d0646f51403ef2d06dcd9d1cc))
+* reject unsafe resume after cancelling server-managed function calls ([#7020](https://github.com/openai/openai-agents-python/issues/7020)) ([28adcea](https://github.com/openai/openai-agents-python/commit/28adceafc3f9c15b35b9bc66da69467b89221c22))
+* remove persistent reasoning timing records in remove_all_tools ([#7013](https://github.com/openai/openai-agents-python/issues/7013)) ([e14fbf8](https://github.com/openai/openai-agents-python/commit/e14fbf837d8b86edc937b1650b3555c23162f6cb))
+* require a fresh renewal when resuming an expired reasoning deadline ([#7018](https://github.com/openai/openai-agents-python/issues/7018)) ([04e7ca0](https://github.com/openai/openai-agents-python/commit/04e7ca0974d168efd4a88443931fbaede2aa8cf7))
+* restore pending approvals for declared custom handoff targets ([#7046](https://github.com/openai/openai-agents-python/issues/7046)) ([5df9ecb](https://github.com/openai/openai-agents-python/commit/5df9ecb8524f73762e8a25bb8e4a5e78ccb21aff))
+* skill discovery for SKILL.md files with a UTF-8 BOM ([#7038](https://github.com/openai/openai-agents-python/issues/7038)) ([2b8d544](https://github.com/openai/openai-agents-python/commit/2b8d54441a8180d9d76a849782df1e070fc5ae3f))
+* validate staged reasoning renewals before approved tools run ([#7015](https://github.com/openai/openai-agents-python/issues/7015)) ([d588069](https://github.com/openai/openai-agents-python/commit/d5880694c1e9abc9879ed9c833ac7908950a34e1))
+* verify Blaxel Drive mounts and protect shared attachments ([#7019](https://github.com/openai/openai-agents-python/issues/7019)) ([11479bb](https://github.com/openai/openai-agents-python/commit/11479bb96864f9e4ff8595a1d7dace59710e6d81))
+* **voice:** stream speech at Hindi and Bengali sentence boundaries ([#7032](https://github.com/openai/openai-agents-python/issues/7032)) ([30bc09d](https://github.com/openai/openai-agents-python/commit/30bc09d458b9fd4e054bc43d135377fe986746e0))
+
 ## [0.30.0](https://github.com/openai/openai-agents-python/compare/v0.29.0...v0.30.0) (2026-12-24)
 
 
