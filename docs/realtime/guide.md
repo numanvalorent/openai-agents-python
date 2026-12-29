@@ -271,6 +271,10 @@ For example, give each refund an ID that your app can look up with the payment s
 
 ## Tools, approvals, handoffs, and guardrails
 
+### Skills and plugins
+
+Pass [`skills` and `plugins`](../skills.md) to `RealtimeAgent` to let the model discover procedures by name and description, read a procedure and consult its text resources. Realtime uses the full catalog. It doesn't support `skill_config` or skill script execution.
+
 ### Function tools
 
 Realtime agents support function tools during live conversations:
@@ -291,6 +295,8 @@ agent = RealtimeAgent(
     tools=[get_weather],
 )
 ```
+
+If a session error reports unconfirmed tool output delivery, the tool may already have performed its action. Check the external system and whether the result reached the session before retrying. Don't assume the session will resend the output.
 
 ### Tool approvals
 

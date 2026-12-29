@@ -197,7 +197,9 @@ By default, `SandboxAgent.capabilities` uses `Capabilities.default()`, which inc
 
 The `view_image` tool identifies PNG, JPEG, GIF, WebP, BMP, and TIFF raster images from their file content, not from the filename extension. A filename with a raster-image extension is rejected when its content is unsupported, while supported raster content can be loaded even when the filename has no image extension. For `.svg` and `.svgz` files, the tool retains filename-based compatibility in addition to recognizing SVG markup from file content.
 
-For skills, choose the source based on how you want them materialized:
+Use [`SandboxAgent.skills` and `plugins`](../skills.md) for procedures the model reads directly. To make files available in the sandbox workspace, use the `Skills` capability. Give direct and workspace skills distinct names.
+
+For workspace skills, choose the source based on how you want them materialized:
 
 - `Skills(lazy_from=LocalDirLazySkillSource(...))` is a good default for larger local skill directories because the model can discover the index first and load only what it needs.
 - `LocalDirLazySkillSource(source=LocalDir(src=...))` reads from the filesystem where the SDK process is running. Pass the original host-side skills directory, not a path that only exists inside the sandbox image or workspace.

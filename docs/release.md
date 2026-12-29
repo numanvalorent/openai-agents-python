@@ -19,6 +19,13 @@ We will increment `Z` for non-breaking changes:
 
 ## Breaking change changelog
 
+### Next release
+
+-   The [default model](models/index.md#default-model) changes from `gpt-5.6-luna` to `gpt-6-luna`. With the default Responses settings, reasoning effort now follows the API default. Set `OPENAI_DEFAULT_MODEL=gpt-5.6-luna` before upgrading to keep the previous model and its defaults.
+-   Upgrade [checkpoint readers](human_in_the_loop.md#versioning-pending-tasks) before saving states with pinned skill catalogs or admitted deadline renewals. Workers on SDK 0.30.0 can read through schema `1.29`.
+-   If your application resumes an [expired reasoning deadline](running_agents.md#resume-in-another-process), preserve the fresh renewal in any input filter. A renewal in older history is insufficient.
+-   When reusing a sandbox with [Blaxel Drives](sandbox/clients.md#blaxel-drives), ensure the requested attachments already exist with matching access modes.
+
 ### 0.28.0
 
 -   The SDK now requires version `3.48.0` or later of the `openai` Python package, below `4.0.0`.
